@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioRisk AI — Explainable Heart Disease Risk Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+</head>
+<body>
+
+    {% include "_flashes.html" %}
+
+    <nav class="landing-nav">
+        <a href="{{ url_for('landing') }}" class="navbar-brand">
+            <span class="navbar-logo">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </span>
+            CardioRisk<span class="brand-accent">AI</span>
+        </a>
+        <div class="landing-nav-actions">
+            <a href="{{ url_for('auth.login') }}" class="nav-btn ghost">Login</a>
+            <a href="{{ url_for('auth.register') }}" class="nav-btn solid">Register</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="pulse-strip pulse-strip--brand"></div>
+        <div class="hero-grid">
+
+            <div class="hero-copy">
+                <span class="eyebrow">EXPLAINABLE AI · CLINICAL DECISION SUPPORT</span>
+                <h1>Understand your cardiovascular risk — <span class="accent">and why</span> the model thinks so.</h1>
+                <p class="lead">
+                    CardioRisk AI estimates the likelihood of heart disease from standard clinical
+                    measurements, then shows you exactly which factors drove the prediction —
+                    in plain language, not a black box.
+                </p>
+                <div class="hero-ctas">
+                    <a href="{{ url_for('auth.register') }}" class="cta-btn primary">Get Started Free</a>
+                    <a href="{{ url_for('auth.login') }}" class="cta-btn outline">I already have an account</a>
+                </div>
+                <div class="trust-bar">
+                    <span>13 Clinical Inputs</span><span class="dot">·</span>
+                    <span>SHAP-Explained</span><span class="dot">·</span>
+                    <span>Free to Use</span><span class="dot">·</span>
+                    <span>Educational Tool</span>
+                </div>
+            </div>
+
+            <div class="hero-preview" data-reveal>
+                <div class="preview-card">
+                    <div class="preview-card__head">
+                        <span class="preview-dot"></span> SAMPLE RESULT
+                    </div>
+                    <div class="preview-risk">
+                        <span class="preview-badge high">Higher Risk</span>
+                        <span class="preview-prob">72<small>%</small></span>
+                    </div>
+                    <div class="preview-bars">
+                        <div class="preview-bar-row">
+                            <span>Chest Pain Type</span>
+                            <div class="preview-bar"><div class="preview-bar__fill up" style="width:68%"></div></div>
+                        </div>
+                        <div class="preview-bar-row">
+                            <span>Cholesterol</span>
+                            <div class="preview-bar"><div class="preview-bar__fill up" style="width:52%"></div></div>
+                        </div>
+                        <div class="preview-bar-row">
+                            <span>Max Heart Rate</span>
+                            <div class="preview-bar"><div class="preview-bar__fill down" style="width:40%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <section class="landing-section">
+        <div class="section-heading" data-reveal>
+            <span class="eyebrow">HOW IT WORKS</span>
+            <h2>Three steps to a transparent risk estimate</h2>
+        </div>
+        <div class="steps-grid" data-reveal>
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Enter patient values</h3>
+                <p>Fill in 13 standard clinical measurements — vitals, symptoms, and diagnostic test results.</p>
+            </div>
+            <div class="step-arrow" aria-hidden="true">→</div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Get an instant prediction</h3>
+                <p>A trained machine-learning model estimates the probability of heart disease in seconds.</p>
+            </div>
+            <div class="step-arrow" aria-hidden="true">→</div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>See why, in plain language</h3>
+                <p>SHAP-based explanations break down exactly which factors pushed the risk up or down.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-section features-section">
+        <div class="section-heading" data-reveal>
+            <span class="eyebrow">KEY FEATURES</span>
+            <h2>Built for transparency, not just predictions</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" data-reveal>
+                <span class="feature-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </span>
+                <h3>ML-Based Risk Prediction</h3>
+                <p>A trained classifier estimates cardiovascular risk from 13 clinical inputs.</p>
+            </div>
+            <div class="feature-card" data-reveal>
+                <span class="feature-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-3-3L4.7 16"/></svg>
+                </span>
+                <h3>SHAP Explanations</h3>
+                <p>See exactly which factors increased or decreased your predicted risk, and by how much.</p>
+            </div>
+            <div class="feature-card" data-reveal>
+                <span class="feature-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                </span>
+                <h3>AI Health Assistant</h3>
+                <p>Ask questions about your results or general heart health, in plain, educational language.</p>
+            </div>
+            <div class="feature-card" data-reveal>
+                <span class="feature-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+                </span>
+                <h3>Prediction History</h3>
+                <p>Every assessment is saved to your account — revisit, compare, or download a PDF report anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta" data-reveal>
+        <h2>Ready to see your results?</h2>
+        <p>Create a free account and run your first assessment in under a minute.</p>
+        <a href="{{ url_for('auth.register') }}" class="cta-btn primary">Get Started Free</a>
+    </section>
+
+    <div class="landing-disclaimer">
+        <p>
+            <strong>Medical Disclaimer:</strong> CardioRisk AI is an educational and research
+            tool built on a machine-learning model. It does not provide a medical diagnosis
+            and is not a substitute for professional medical advice, diagnosis, or treatment.
+            Always seek the guidance of a licensed physician regarding any questions about
+            your cardiovascular health.
+        </p>
+    </div>
+
+    <footer class="landing-footer">
+        <span>&copy; 2026 CardioRisk AI — an educational machine-learning project.</span>
+        <div class="landing-footer-links">
+            <a href="{{ url_for('landing') }}">Home</a>
+            <a href="{{ url_for('auth.login') }}">Login</a>
+            <a href="{{ url_for('auth.register') }}">Register</a>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='enhance.js') }}"></script>
+</body>
+</html>

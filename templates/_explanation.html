@@ -1,0 +1,61 @@
+<!-- ===== Personalized Prediction Explanation =====
+     Included by result.html and history_detail.html. Expects:
+     explanation_items, explanation_sentences, explanation_method -->
+<div class="explain-card">
+    <div class="explain-header">
+        <span class="explain-eyebrow">MODEL TRANSPARENCY</span>
+        <h2>Why did the model make this prediction?</h2>
+        <p class="explain-subtext">
+            These are the factors from <em>this patient's own submitted values</em>
+            that influenced the prediction above the most, ranked by impact.
+        </p>
+    </div>
+
+    {% if explanation_items %}
+        <div class="explain-body">
+            <div class="explain-chart-wrap">
+                <canvas id="explanation-chart" height="220" role="img"
+                    aria-label="Bar chart of the top factors influencing this prediction"></canvas>
+                <div class="explain-legend">
+                    <span class="legend-item"><span class="legend-dot high"></span> Increased predicted risk</span>
+                    <span class="legend-item"><span class="legend-dot low"></span> Decreased predicted risk</span>
+                </div>
+            </div>
+
+            <ul class="explain-list">
+                {% for sentence in explanation_sentences %}
+                    <li class="explain-item">
+                        <span class="explain-rank">{{ loop.index }}</span>
+                        <span class="explain-sentence">
+                            {{ sentence | safe }}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        {% if explanation_method == "manual_occlusion" %}
+            <p class="explain-method-note">
+                SHAP wasn't available for this model, so impacts were estimated by
+                comparing each value against typical patient values and re-running
+                the model — the underlying prediction logic is unchanged.
+            </p>
+        {% endif %}
+    {% else %}
+        <p class="explain-unavailable">
+            A detailed explanation isn't available for this prediction right now,
+            but the risk classification and probability above come directly from
+            the trained model.
+        </p>
+    {% endif %}
+
+    <p class="disclaimer">
+        This explanation describes how the machine-learning model weighed the
+        submitted values — it is an educational/research tool, not a medical
+        diagnosis. Always consult a licensed doctor about your own health.
+    </p>
+</div>
+
+<script id="explanation-data" type="application/json">{{ explanation_items | tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='explanation.js') }}"></script>

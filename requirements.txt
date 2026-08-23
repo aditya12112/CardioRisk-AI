@@ -1,0 +1,11 @@
+flask
+numpy
+pandas
+joblib
+scikit-learn
+python-dotenv
+google-genai
+shap
+reportlab
+mysql-connector-python
+gunicorn

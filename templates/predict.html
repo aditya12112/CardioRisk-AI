@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Prediction — CardioRisk AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='chatbot.css') }}">
+</head>
+<body>
+
+    {% include "_navbar.html" %}
+    {% include "_flashes.html" %}
+
+    <header class="site-header">
+        <div class="pulse-strip pulse-strip--brand"></div>
+        <div class="header-inner">
+            <span class="eyebrow">CLINICAL DECISION SUPPORT · ML MODEL</span>
+            <h1>Cardiovascular Risk Assessment</h1>
+            <p>Enter the patient's vitals and diagnostic values below. The model estimates the likelihood of heart disease from these measurements.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if error %}
+            <div style="background: var(--danger-bg, #FBEAE8); border-left: 4px solid var(--danger, #C0392B); padding: 14px 20px; border-radius: 8px; margin-bottom: 24px; color: var(--danger, #C0392B); font-size: 14px; font-weight: 600; font-family: var(--font-body, sans-serif);">
+                ⚠️ Error: {{ error }}
+            </div>
+        {% endif %}
+        <form action="/predict" method="POST" novalidate>
+
+            <!-- Section 1: Vitals -->
+            <div class="form-section">
+                <div class="section-head">
+                    <span class="section-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </span>
+                    <div>
+                        <span class="section-eyebrow">PATIENT VITALS</span>
+                        <h2>Basic measurements</h2>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="age">Age <span class="unit">years</span></label>
+                        <input type="number" id="age" name="age" placeholder="e.g. 54" value="{{ form_data.get('age', '') }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sex">Sex</label>
+                        <select id="sex" name="sex" required>
+                            <option value="">Select</option>
+                            <option value="1" {% if form_data.get('sex') == '1' %}selected{% endif %}>Male</option>
+                            <option value="0" {% if form_data.get('sex') == '0' %}selected{% endif %}>Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trestbps">Resting Blood Pressure <span class="unit">mm Hg</span></label>
+                        <input type="number" id="trestbps" name="trestbps" placeholder="e.g. 120" value="{{ form_data.get('trestbps', '') }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chol">Serum Cholesterol <span class="unit">mg/dL</span></label>
+                        <input type="number" id="chol" name="chol" placeholder="e.g. 200" value="{{ form_data.get('chol', '') }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thalach">Maximum Heart Rate <span class="unit">bpm</span></label>
+                        <input type="number" id="thalach" name="thalach" placeholder="e.g. 150" value="{{ form_data.get('thalach', '') }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fbs">Fasting Blood Sugar &gt; 120 mg/dL</label>
+                        <select id="fbs" name="fbs" required>
+                            <option value="">Select</option>
+                            <option value="0" {% if form_data.get('fbs') == '0' %}selected{% endif %}>No</option>
+                            <option value="1" {% if form_data.get('fbs') == '1' %}selected{% endif %}>Yes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Section 2: Symptoms -->
+            <div class="form-section">
+                <div class="section-head">
+                    <span class="section-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 105.2 1.7.3.3 0 004.8 2.3z"/><path d="M8 15v-3a6 6 0 016-6v0a6 6 0 016 6v3"/><path d="M2 15h20"/><path d="M2 15a5 5 0 005 5h10a5 5 0 005-5"/></svg>
+                    </span>
+                    <div>
+                        <span class="section-eyebrow">CARDIAC SYMPTOMS</span>
+                        <h2>Reported symptoms &amp; exercise response</h2>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cp">Chest Pain Type</label>
+                        <select id="cp" name="cp" required>
+                            <option value="">Select</option>
+                            <option value="0" {% if form_data.get('cp') == '0' %}selected{% endif %}>Typical Angina</option>
+                            <option value="1" {% if form_data.get('cp') == '1' %}selected{% endif %}>Atypical Angina</option>
+                            <option value="2" {% if form_data.get('cp') == '2' %}selected{% endif %}>Non-anginal Pain</option>
+                            <option value="3" {% if form_data.get('cp') == '3' %}selected{% endif %}>Asymptomatic</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exang">Exercise Induced Angina</label>
+                        <select id="exang" name="exang" required>
+                            <option value="">Select</option>
+                            <option value="0" {% if form_data.get('exang') == '0' %}selected{% endif %}>No</option>
+                            <option value="1" {% if form_data.get('exang') == '1' %}selected{% endif %}>Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="oldpeak">Oldpeak <span class="unit">ST depression</span></label>
+                        <input type="number" step="0.1" id="oldpeak" name="oldpeak" placeholder="e.g. 1.0" value="{{ form_data.get('oldpeak', '') }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="slope">Slope of Peak Exercise ST</label>
+                        <select id="slope" name="slope" required>
+                            <option value="">Select</option>
+                            <option value="0" {% if form_data.get('slope') == '0' %}selected{% endif %}>Downsloping</option>
+                            <option value="1" {% if form_data.get('slope') == '1' %}selected{% endif %}>Flat</option>
+                            <option value="2" {% if form_data.get('slope') == '2' %}selected{% endif %}>Upsloping</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Section 3: Diagnostic tests -->
+            <div class="form-section">
+                <div class="section-head">
+                    <span class="section-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-3-3L4.7 16"/></svg>
+                    </span>
+                    <div>
+                        <span class="section-eyebrow">DIAGNOSTIC TESTS</span>
+                        <h2>ECG &amp; imaging results</h2>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="restecg">Resting ECG</label>
+                        <select id="restecg" name="restecg" required>
+                            <option value="">Select</option>
+                            <option value="0" {% if form_data.get('restecg') == '0' %}selected{% endif %}>Normal</option>
+                            <option value="1" {% if form_data.get('restecg') == '1' %}selected{% endif %}>ST-T Wave Abnormality</option>
+                            <option value="2" {% if form_data.get('restecg') == '2' %}selected{% endif %}>Left Ventricular Hypertrophy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ca">Major Vessels Colored (CA)</label>
+                        <select id="ca" name="ca" required>
+                            <option value="">Select</option>
+                            <option value="0" {% if form_data.get('ca') == '0' %}selected{% endif %}>0</option>
+                            <option value="1" {% if form_data.get('ca') == '1' %}selected{% endif %}>1</option>
+                            <option value="2" {% if form_data.get('ca') == '2' %}selected{% endif %}>2</option>
+                            <option value="3" {% if form_data.get('ca') == '3' %}selected{% endif %}>3</option>
+                            <option value="4" {% if form_data.get('ca') == '4' %}selected{% endif %}>4</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thal">Thalassemia</label>
+                        <select id="thal" name="thal" required>
+                            <option value="">Select</option>
+                            <option value="0" {% if form_data.get('thal') == '0' %}selected{% endif %}>Normal</option>
+                            <option value="1" {% if form_data.get('thal') == '1' %}selected{% endif %}>Fixed Defect</option>
+                            <option value="2" {% if form_data.get('thal') == '2' %}selected{% endif %}>Reversible Defect</option>
+                            <option value="3" {% if form_data.get('thal') == '3' %}selected{% endif %}>Normal/Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-bar">
+                <button type="submit" class="submit-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 000-7.6z"/></svg>
+                    Run Risk Assessment
+                </button>
+            </div>
+        </form>
+
+        <p class="page-disclaimer">Educational tool only — not a substitute for professional medical advice.</p>
+    </main>
+
+    {% include "_chatbot.html" %}
+    <script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+</body>
+</html>

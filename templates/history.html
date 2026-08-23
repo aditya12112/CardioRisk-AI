@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History — CardioRisk AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='chatbot.css') }}">
+</head>
+<body>
+
+    {% include "_navbar.html" %}
+    {% include "_flashes.html" %}
+
+    <div class="history-shell">
+        <div class="history-container">
+            <h1>Prediction History</h1>
+
+            {% if predictions %}
+                <div class="pred-list">
+                    {% for p in predictions %}
+                        <div class="pred-card">
+                            <div class="pred-card-main">
+                                <span class="pred-badge {{ 'high' if p.prediction == 'Higher Risk' else 'low' }}">
+                                    {{ p.prediction }}
+                                </span>
+                                <span class="pred-meta">
+                                    <span class="prob">{{ p.probability }}%</span>
+                                    &middot; {{ p.created_at }}
+                                    &middot; {{ p.model_name }}
+                                </span>
+                            </div>
+                            <div class="pred-actions">
+                                <a href="{{ url_for('history_detail', pred_id=p.id) }}" class="pred-action-link">View</a>
+                                <a href="{{ url_for('history_pdf', pred_id=p.id) }}" class="pred-action-link">Download PDF</a>
+                                <form method="POST" action="{{ url_for('history_delete', pred_id=p.id) }}"
+                                      onsubmit="return confirm('Delete this prediction? This cannot be undone.');"
+                                      style="display:inline;">
+                                    <button type="submit" class="pred-action-link danger">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="pred-empty">
+                    You haven't run any predictions yet.
+                    <a href="{{ url_for('predict') }}">Run your first assessment</a>.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% include "_chatbot.html" %}
+    <script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — CardioRisk AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+    <div class="auth-shell">
+
+        <section class="auth-brand-panel">
+            <div class="pulse-strip pulse-strip--brand" style="position:absolute; top:0; left:0; right:0; opacity:0.5;"></div>
+
+            <div class="auth-brand-top">
+                <a href="{{ url_for('landing') }}" class="navbar-brand">
+                    <span class="navbar-logo">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </span>
+                    CardioRisk<span class="brand-accent">AI</span>
+                </a>
+                <a href="{{ url_for('landing') }}" class="auth-brand-back">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    Back to home
+                </a>
+            </div>
+
+            <div class="auth-brand-mid">
+                <span class="eyebrow">GET STARTED — FREE</span>
+                <h2>See not just your risk score, but exactly why the model reached it.</h2>
+                <p>Create a free account and run your first explainable assessment in under a minute.</p>
+                <ul class="auth-checklist">
+                    <li>
+                        <span class="check-icon">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                        </span>
+                        No credit card, ever
+                    </li>
+                    <li>
+                        <span class="check-icon">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                        </span>
+                        Your data stays tied to your account only
+                    </li>
+                    <li>
+                        <span class="check-icon">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                        </span>
+                        Ask the AI Health Assistant anytime
+                    </li>
+                </ul>
+            </div>
+
+            <p class="auth-brand-foot">CardioRisk AI is an educational tool, not a medical diagnosis.</p>
+        </section>
+
+        <main class="auth-form-panel">
+            <div class="auth-card">
+                {% include "_flashes.html" %}
+
+                <div class="mobile-brand-mark">
+                    <span class="navbar-logo">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </span>
+                    CardioRisk AI
+                </div>
+
+                <h1>Create your account</h1>
+                <p class="auth-subtext">Free — save your predictions and revisit them anytime.</p>
+
+                <form method="POST" novalidate>
+                    <div class="auth-field">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Jordan Smith" required autofocus>
+                    </div>
+                    <div class="auth-field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="auth-field">
+                        <label for="password">Password</label>
+                        <div class="auth-input-wrap">
+                            <input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" required>
+                            <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <g class="eye-open"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></g>
+                                    <g class="eye-slash"><path d="M17.94 17.94A10.94 10.94 0 0112 19c-7 0-11-7-11-7a21.6 21.6 0 015.06-5.94M9.9 4.24A10.94 10.94 0 0112 4c7 0 11 7 11 7a21.6 21.6 0 01-2.16 3.19M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></g>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="auth-hint">Use 8 or more characters — a mix of words works better than substitutions.</p>
+                    </div>
+                    <button type="submit" class="auth-submit">Create Account</button>
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account? <a href="{{ url_for('auth.login') }}">Log In</a>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='enhance.js') }}"></script>
+</body>
+</html>
